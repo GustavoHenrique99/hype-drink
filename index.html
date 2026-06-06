@@ -200,11 +200,6 @@
             display: block;
         }
 
-        /* ============================================================== */
-        /* SISTEMA DE IMAGENS CORRIGIDO                                    */
-        /* ============================================================== */
-
-        /* Container base para todos os placeholders de imagem */
         .image-placeholder {
             width: 100%;
             border-radius: 24px;
@@ -218,7 +213,6 @@
             overflow: hidden;
         }
 
-        /* Shimmer animado no fundo */
         .image-placeholder::after {
             content: '';
             position: absolute;
@@ -237,7 +231,6 @@
             100% { left: 200%; }
         }
 
-        /* Imagem real: cobre todo o container, fica acima de tudo */
         .cover-img {
             width: 100%;
             height: 100%;
@@ -249,14 +242,12 @@
             border-radius: 24px;
         }
 
-        /* Ícone fallback: fica abaixo da imagem real */
         .icon-fallback {
             position: relative;
             z-index: 1;
             pointer-events: none;
         }
 
-        /* Fallback com conteúdo (texto + ícone) */
         .content-fallback {
             position: relative;
             z-index: 1;
@@ -264,14 +255,10 @@
             pointer-events: none;
         }
 
-        /* ============================================================== */
-
-        /* Altura específica para a imagem do hero */
         .hero-image .image-placeholder {
             height: 600px;
         }
 
-        /* Gradientes de cor para cada produto */
         .placeholder-hero    { background: linear-gradient(135deg, #27272a, #18181b); border: 1px solid rgba(250, 204, 21, 0.3); }
         .placeholder-cr7     { background: linear-gradient(135deg, #450a0a, #270404); border: 1px solid rgba(239, 68, 68, 0.3); }
         .placeholder-liftoff { background: linear-gradient(135deg, #2e1065, #170833); border: 1px solid rgba(139, 92, 246, 0.3); }
@@ -313,7 +300,6 @@
             direction: ltr;
         }
 
-        /* Altura dos containers de imagem dos produtos */
         .product-card-img {
             height: 400px;
         }
@@ -372,7 +358,6 @@
         .border-nrg     { border-color: var(--neon-orange); }
         .border-herbal  { border-color: var(--neon-green); }
 
-        /* Seção de Resultados */
         .results-section {
             padding: 80px 0;
             background-color: var(--bg-base);
@@ -406,7 +391,6 @@
             overflow: hidden;
         }
 
-        /* Raio de borda específico para imagens de antes/depois */
         .ba-image .cover-img {
             border-radius: 12px;
         }
@@ -442,7 +426,6 @@
             margin-top: 40px;
         }
 
-        /* Altura do litrão */
         .final-image .image-placeholder {
             height: 500px;
         }
@@ -486,15 +469,25 @@
             vertical-align: top;
         }
 
-        /* Seção do Kit */
         .kit-section {
             padding: 20px 0 80px 0;
             background-color: var(--bg-base);
         }
 
-        /* Altura do kit */
         .kit-section .final-image .image-placeholder {
             height: 400px;
+        }
+
+        /* Kit image: cover para preencher sem espaço vazio */
+        .kit-section .final-image .cover-img {
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        @media (max-width: 992px) {
+            .kit-section .final-image .image-placeholder {
+                height: 280px;
+            }
         }
 
         .kit-badge {
@@ -511,6 +504,10 @@
             letter-spacing: 1px;
         }
 
+        /* ============================================================== */
+        /* RESPONSIVE                                                       */
+        /* ============================================================== */
+
         @media (max-width: 992px) {
             .hero-grid, .product-card, .final-grid, .results-grid {
                 grid-template-columns: 1fr;
@@ -521,6 +518,14 @@
             }
             .product-card-img {
                 height: 350px;
+            }
+
+            /* No mobile: texto primeiro, imagem depois — em TODOS os cards */
+            .product-card .product-card-img {
+                order: 2;
+            }
+            .product-card .product-card-content {
+                order: 1;
             }
         }
 
@@ -748,7 +753,6 @@
         </div>
     </section>
 
-    <!-- Nova Seção de Resultados (Antes e Depois) -->
     <section class="results-section">
         <div class="container">
             <h2 class="section-title reveal" style="margin-bottom: 20px;">Resultados Reais</h2>
@@ -809,7 +813,6 @@
         </div>
     </section>
 
-    <!-- Bloco do Litrão (Apenas 1 unidade) -->
     <section class="final-section">
         <div class="container reveal">
             <h2 class="section-title" style="margin-bottom: 16px;">O COMBO PERFEITO</h2>
@@ -847,7 +850,6 @@
         </div>
     </section>
 
-    <!-- Nova Seção do Kit Hype Drink -->
     <section class="kit-section">
         <div class="container reveal">
             <div class="final-grid" style="margin-top: 0;">
